@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMUELVERSO // ANOMALY ENGINE</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#050505;--fg:#ececec;--dim:#8b8b8b;--line:#292929;
+  --acid:#b8ff3d;--violet:#a46cff;--orange:#ff9c3d;--cyan:#45e8ff;--pink:#ff5fd2;
+}
+html,body{margin:0;min-height:100%;background:#050505;color:var(--fg);font-family:Arial,Helvetica,sans-serif}
+body{
+  overflow-x:hidden;
+  background:
+  radial-gradient(circle at 12% 18%,rgba(164,108,255,.16),transparent 24%),
+  radial-gradient(circle at 84% 26%,rgba(69,232,255,.10),transparent 22%),
+  radial-gradient(circle at 50% 92%,rgba(184,255,61,.08),transparent 25%),
+  linear-gradient(120deg,#040404,#090909 50%,#040404);
+}
+body:before,body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:20
+}
+body:before{
+ opacity:.06;
+ background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+ background-size:48px 48px;
+}
+body:after{
+ opacity:.025;
+ background-image:radial-gradient(circle,#fff 1px,transparent 1.5px);
+ background-size:7px 7px;
+}
+.app{width:min(1080px,100%);min-height:100vh;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.brandline{font-size:11px;letter-spacing:4px;color:#777;text-transform:uppercase}
+h1{margin:5px 0 0;font-size:clamp(36px,8vw,84px);line-height:.88;letter-spacing:-4px;font-weight:1000}
+.glitch{position:relative;display:inline-block}
+.glitch:before,.glitch:after{content:attr(data-text);position:absolute;left:0;top:0;opacity:.35;pointer-events:none}
+.glitch:before{transform:translate(2px,-1px);color:var(--cyan);clip-path:inset(0 0 62% 0)}
+.glitch:after{transform:translate(-2px,2px);color:var(--pink);clip-path:inset(62% 0 0 0)}
+.status{font:700 11px Arial;color:#8f8f8f;text-align:right}.status b{color:var(--acid)}
+.engine{display:grid;grid-template-columns:1fr 315px;gap:18px;margin-top:18px}
+.panel{border:1px solid #2c2c2c;background:#090b0aee;border-radius:18px;box-shadow:0 22px 70px #0009}
+.main{padding:20px;min-height:680px;display:flex;flex-direction:column}
+.side{padding:17px}
+.kicker{font-size:10px;color:#6d6d6d;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.eventbox{
+  flex:1;display:flex;align-items:center;justify-content:center;position:relative;
+  min-height:435px;border:1px solid #202020;border-radius:15px;overflow:hidden;
+  background:
+  radial-gradient(circle at 30% 30%,rgba(184,255,61,.09),transparent 18%),
+  radial-gradient(circle at 75% 65%,rgba(164,108,255,.10),transparent 22%),
+  #070807;
+}
+.eventbox:before{
+ content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+ border:1px dashed #2d2d2d;animation:spin 28s linear infinite;opacity:.65
+}
+.eventbox:after{
+ content:"";position:absolute;width:270px;height:270px;border-radius:40% 60% 55% 45%;
+ border:1px dashed #242424;animation:spin 18s linear infinite reverse;opacity:.7
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eventcontent{position:relative;z-index:2;width:min(720px,86%);text-align:center}
+.eventtype{font:900 10px Arial;letter-spacing:3px;color:var(--acid);text-transform:uppercase}
+.event{font-size:clamp(24px,4vw,40px);line-height:1.15;font-weight:900;letter-spacing:-1px;margin:14px 0 19px;text-wrap:balance}
+.sub{color:#929292;font-size:13px;line-height:1.5}
+.generate{
+ margin-top:17px;width:100%;padding:17px;border:1px solid #5f8424;border-radius:14px;
+ background:linear-gradient(135deg,#182209,#0d1108);color:#d9ff9a;
+ font-weight:1000;letter-spacing:1px;font-size:16px;cursor:pointer;
+ box-shadow:0 0 0 1px #7fad3122,0 12px 35px #0007
+}
+.generate:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.generate:active{transform:translateY(1px)}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+.stat{border:1px solid #252525;border-radius:12px;background:#0d0e0d;padding:12px}
+.stat .label{font:700 9px Arial;letter-spacing:1.2px;color:#747474;text-transform:uppercase}
+.stat .value{font-size:18px;font-weight:900;margin-top:5px}
+.bar{height:6px;background:#1d1d1d;border-radius:99px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.canon{color:var(--acid)}.noncanon{color:var(--pink)}.xp{color:var(--orange)}.repeat{color:var(--cyan)}
+.side h2{margin:0 0 15px;font-size:15px;letter-spacing:1.2px}
+.history{max-height:570px;overflow:auto;display:grid;gap:8px}
+.log{padding:11px;border:1px solid #202020;border-radius:11px;background:#0d0e0d}.log small{color:#666;font:10px monospace}.log p{margin:5px 0 0;color:#cfcfcf;font-size:12px;line-height:1.4}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mini .m{border:1px solid #202020;background:#0c0d0c;border-radius:11px;padding:10px}.m small{display:block;color:#666;font:9px Arial;text-transform:uppercase;letter-spacing:1px}.m b{font-size:16px;margin-top:4px;display:block}
+.footer{padding-top:13px;font:10px Arial;color:#555;text-align:center;letter-spacing:1px}
+.flash{animation:flash .35s ease}.pulse{animation:pulse .4s ease}
+@keyframes flash{0%{filter:brightness(1)}30%{filter:brightness(2.2)}100%{filter:brightness(1)}}
+@keyframes pulse{0%{transform:scale(.98)}60%{transform:scale(1.01)}100%{transform:scale(1)}}
+@media(max-width:820px){.engine{grid-template-columns:1fr}.side{order:2}.main{min-height:610px}}
+@media(max-width:540px){.app{padding:10px}.top{align-items:flex-start}.status{display:none}.meta{grid-template-columns:1fr 1fr}.eventbox{min-height:420px}.eventcontent{width:90%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div>
+      <div class="brandline">archivo no verificable · universo samuel</div>
+      <h1 class="glitch" data-text="SAMUELVERSO">SAMUELVERSO</h1>
+    </div>
+    <div class="status">ANOMALY ENGINE<br><b>● ONLINE</b></div>
+  </div>
+
+  <div class="engine">
+    <section class="panel main">
+      <div class="kicker">evento actual // registro inestable</div>
+      <div class="eventbox" id="eventbox">
+        <div class="eventcontent">
+          <div class="eventtype" id="etype">esperando anomalía</div>
+          <div class="event" id="event">EL UNIVERSO ESTÁ EN SILENCIO.</div>
+          <div class="sub" id="desc">Pulsa el botón. No se recomienda hacer preguntas sobre lo que aparezca.</div>
+        </div>
+      </div>
+
+      <button class="generate" id="generate">⚡ GENERAR ANOMALÍA</button>
+
+      <div class="meta">
+        <div class="stat"><div class="label">Nivel de fumada</div><div class="value" id="fumada">—</div><div class="bar"><i id="fumadabar" style="width:0;background:var(--violet)"></i></div></div>
+        <div class="stat"><div class="label">Estado del canon</div><div class="value canon" id="canon">—</div></div>
+        <div class="stat"><div class="label">Prob. de repetición</div><div class="value repeat" id="repeat">—</div></div>
+        <div class="stat"><div class="label">XP ganada</div><div class="value xp" id="xp">—</div></div>
+      </div>
+
+      <div class="footer">cada evento es generado desde combinaciones variables · algunas anomalías son completamente absurdas</div>
+    </section>
+
+    <aside class="panel side">
+      <h2>◉ REGISTRO DE ANOMALÍAS</h2>
+      <div class="history" id="history"></div>
+      <div class="mini">
+        <div class="m"><small>eventos</small><b id="count">0</b></div>
+        <div class="m"><small>xp total</small><b id="totalxp">0</b></div>
+        <div class="m"><small>canon</small><b id="canonCount">0%</b></div>
+        <div class="m"><small>récord fumada</small><b id="record">0%</b></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const subjects=[
+  "Samuel","Samuel","Samuel","Samuel","Samuel y el trabajador",
+  "Samuel en el salón","Samuel frente al profe Nixon","Samuel con Camilo",
+  "Samuel con Garavito","Samuel en el cafetal","Samuel en la exposición Muisca",
+  "Samuel con Imbachi","Samuel con Chabarriga"
+];
+
+const anomalies=[
+  ["🌿 INCIDENTE DEL CAFETAL","El trabajador encontró a Samuel comiéndose su almuerzo y lo recibió con el legendario ramaso disciplinario."],
+  ["🗿 EVENTO MUISCA","Samuel salió con el traje Muisca y durante siete segundos el salón creyó que había llegado el elegido del Dorado."],
+  ["💘 SHIP DEL SALÓN","Chabarriga vio a Samuel con el taparrabo Muisca y el expediente registró: “enamoramiento histórico no solicitado”."],
+  ["🌾 CRISIS DE LA CAÑA","Samuel miró una caña y preguntó seriamente si la caña se cocinaba. La ciencia todavía procesa la pregunta."],
+  ["🏹 EVENTO VOZIÑA","Samuel descubrió de la nada que podía ser el mejor arquero del mundo y activó V03IÑA inmediatamente."],
+  ["📚 INCIDENTE ACADÉMICO","Samuel hizo un favor de dudosa naturaleza al coordinador y terminó sacrificándose para que todo el salón pasara inglés."],
+  ["🧃 ACTIVACIÓN BOROJÓ","El profe Nixon le dio jugo de borojó con todas las vitaminas y Samuel entró en modo activado durante exactamente nueve minutos."],
+  ["🗿 VIAJE AL DARIÉN","Un Muisca apareció de la nada, agarró a Samuel y dijo: “Vámonos para el Tapón del Darién”."],
+  ["📻 RADIO MORIOH","Radio Morioh pronunció el nombre de Samuel y después transmitió ocho segundos de absoluto silencio."],
+  ["🌀 STAND ENEMIGO","Un Stand apareció detrás de Samuel, señaló una papa y declaró que esa papa era su destino."],
+  ["🔪 KIRA DETECTADO","Samuel encontró una puerta con el nombre de Kira Yoshikage. La abrió. Había otra puerta."],
+  ["⛏️ MINECRAFT","Samuel apareció dentro de Minecraft con una mesa de crafteo y cero explicación de cómo llegó allí."],
+  ["⭐ BRAWL STARS","Samuel apareció durante una partida de Brawl Stars como un jugador que nadie había invitado."],
+  ["🐱 GATO ROSADO","El gato rosado observó a Samuel durante tres segundos y desapareció llevándose una papa."],
+  ["📄 INCIDENTE DEL PAPEL","Samuel fue visto otra vez comiéndose papel. El expediente se niega a elaborar más comentarios."],
+  ["🧭 BRÚJULA DEL DORADO","La brújula del Dorado dejó de apuntar al norte y comenzó a señalar directamente a Samuel."],
+  ["👨‍🏫 INCIDENTE NIXON","El profe Nixon escribió una ecuación en el tablero. Samuel la miró y la ecuación desapareció."],
+  ["🧍 IMBACHI DETECTADO","El salón registró un nuevo rumor sobre Samuel e Imbachi. Samuel pidió que se eliminara el archivo."],
+  ["🗿 GARAVITO TESTIGO","Garavito presenció una anomalía tan rara que decidió no contarla para proteger a la humanidad."],
+  ["🧠 CAMILO REGISTRA","Camilo intentó documentar a Samuel, pero la cámara tomó una foto del gato rosado en otra dimensión."],
+  ["🌿 TRABAJADOR MISTERIOSO","El trabajador del cafetal vio a Samuel a lo lejos y dijo: “Otra vez no”."],
+  ["🎒 MOCHILA IMPOSIBLE","Samuel abrió su mochila y encontró una cosa que no recordaba haber guardado: una papa con nombre propio."],
+  ["🏹 FLECHA CANON","Una flecha de Samuel cayó exactamente dentro de una mesa de crafteo y el evento fue declarado canon."],
+  ["📻 TRANSMISIÓN 03:17","Radio Morioh anunció: “Samuel, no preguntes por la caña”. Samuel preguntó por la caña."],
+  ["🐈 GATO DE STAND","Un gato activó un Stand cuyo único poder era abrir puertas demasiado pequeñas."],
+  ["🗿 MUISCA ERRANTE","Un Muisca apareció en el colegio, miró a Samuel y preguntó: “¿Ya encontraste el Dorado?”."],
+  ["💀 ANOMALÍA ABSURDA","Samuel se quedó quieto durante diez segundos y, por alguna razón, eso fue suficiente para romper la lógica."],
+  ["🥤 JUGO LEGENDARIO","El jugo de borojó recibió accidentalmente el nombre de “Poción de Activación Samuel II”."],
+  ["📚 MISIÓN SECUNDARIA","Una actividad escolar normal se convirtió en una misión de rango S cuando Samuel preguntó una sola cosa."]
+];
+
+const tags=[
+  "CANON","NO CANON","CASI CANON","ARCHIVO PERDIDO","CANON SOSPECHOSO"
+];
+
+let generated=0,totalXP=0,canonHits=0,record=0;
+const history=[];
+
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function range(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+
+function buildEvent(){
+  // Un solo núcleo por anomalía + un pequeño modificador opcional.
+  const [type,base]=pick(anomalies);
+  const subject=pick(subjects);
+  const modifiers=[
+    "", "", "", 
+    " Un gato rosado lo vio todo.",
+    " Radio Morioh lo confirmó.",
+    " Camilo lo anotó en el expediente.",
+    " Garavito se negó a comentar.",
+    " El evento ocurrió en el cafetal.",
+    " El profe Nixon apareció en segundo plano.",
+    " La realidad hizo un sonido de Minecraft."
+  ];
+  const text=base.replace(/^Samuel/,subject)+pick(modifiers);
+  const fumada=range(71,100);
+  const canon=pick(tags);
+  const repeat=range(1,92);
+  const xp=range(9,42);
+
+  generated++; totalXP+=xp;
+  if(canon==="CANON" || canon==="CANON SOSPECHOSO") canonHits++;
+  if(fumada>record) record=fumada;
+
+  return {type,text,fumada,canon,repeat,xp};
+}
+
+function updateStats(e){
+  document.getElementById("etype").textContent=e.type;
+  document.getElementById("event").textContent=e.text;
+  document.getElementById("desc").textContent=
+    e.canon==="CANON" ? "El comité del Samuelverso acaba de aceptar este acontecimiento."
+    : e.canon==="NO CANON" ? "Evento descartado. Puede volver a aparecer cuando la realidad cambie de opinión."
+    : "Estado incierto. Mantener el expediente abierto.";
+
+  document.getElementById("fumada").textContent=e.fumada+"%";
+  document.getElementById("fumadabar").style.width=e.fumada+"%";
+  const canon=document.getElementById("canon");
+  canon.textContent=e.canon;
+  canon.className="value "+(e.canon==="CANON"||e.canon==="CANON SOSPECHOSO"?"canon":"noncanon");
+  document.getElementById("repeat").textContent=e.repeat+"%";
+  document.getElementById("xp").textContent="+"+e.xp+" XP";
+  document.getElementById("count").textContent=generated;
+  document.getElementById("totalxp").textContent=totalXP;
+  document.getElementById("canonCount").textContent=Math.round(canonHits/generated*100)+"%";
+  document.getElementById("record").textContent=record+"%";
+}
+
+function addHistory(e){
+  history.unshift(e);
+  if(history.length>18) history.pop();
+  document.getElementById("history").innerHTML=history.map((h,i)=>
+    `<div class="log"><small>#${String(generated-i).padStart(3,"0")} · ${h.canon} · +${h.xp} XP</small><p>${h.text}</p></div>`
+  ).join("");
+}
+
+document.getElementById("generate").onclick=()=>{
+  const btn=document.getElementById("generate");
+  const box=document.getElementById("eventbox");
+  btn.disabled=true;
+  btn.textContent="⟳ SAMUELVERSO...";
+  box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+  setTimeout(()=>{
+    const e=buildEvent();
+    updateStats(e); addHistory(e);
+    btn.disabled=false;
+    btn.textContent="⚡ GENERAR ANOMALÍA";
+  },260);
+};
+</script>
+</body>
+</html>
